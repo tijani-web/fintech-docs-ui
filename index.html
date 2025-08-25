@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Hub Banking System Documentation</title>
+    <link rel="icon" type="png" href="icon.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-landmark"></i> Finance Hub</h2>
+                <p>Banking System Documentation</p>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="#introduction" class="active"><i class="fas fa-home"></i> Introduction</a></li>
+                <li><a href="#setup"><i class="fas fa-cogs"></i> Setup & Installation</a></li>
+                <li><a href="#usage"><i class="fas fa-user"></i> Usage Guide</a></li>
+                <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+                <li><a href="#functions"><i class="fas fa-code"></i> Functions Reference</a></li>
+                <li><a href="#data-structures"><i class="fas fa-sitemap"></i> Data Structures</a></li>
+                <li><a href="#persistence"><i class="fas fa-database"></i> Persistence</a></li>
+                <li><a href="#security"><i class="fas fa-shield-alt"></i> Security</a></li>
+                <li><a href="#future"><i class="fas fa-rocket"></i> Future Improvements</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <section id="introduction">
+                <h1><i class="fas fa-landmark"></i> Finance Hub Banking System</h1>
+                <p>A comprehensive C-based Banking & FinTech Management System that provides secure and reliable banking operations including account management, transactions, loans, and investments.</p>
+                
+                <div class="code-header">
+                    <span>System Overview</span>
+                </div>
+                <pre><code>#define MAX_ACCOUNTS 100
+                   #define MAX_NAME_LENGTH 50
+                   #define MAX_ADDRESS_LENGTH 100
+                   #define PIN_LENGTH 4
+                   #define FILENAME "bank_data.txt"
+                   #define MIN_AGE 18</code></pre>
+                
+                <p>The system supports three types of accounts (Savings, Current, Investment) and provides different functionalities for customers and administrators. All data is persisted to a text file for continuity between sessions.</p>
+            </section>
+
+            <section id="setup">
+                <h2><i class="fas fa-cogs"></i> Setup & Installation</h2>
+                <p>To compile and run the Banking System, you need a C compiler (like GCC) and a terminal.</p>
+                
+                <h3>Compilation Instructions</h3>
+                <div class="code-header">
+                    <span>Terminal Command</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>gcc -o banking_system deepseek_c_20250825_540502.c</code></pre>
+                
+                <h3>Running the Application</h3>
+                <div class="code-header">
+                    <span>Terminal Command</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>./banking_system</code></pre>
+                
+                <h3>Dependencies</h3>
+                <ul>
+                    <li>Standard C libraries (stdio.h, stdlib.h, string.h, ctype.h, time.h)</li>
+                    <li>No external dependencies required</li>
+                </ul>
+            </section>
+
+            <section id="usage">
+                <h2><i class="fas fa-user"></i> Usage Guide</h2>
+                <p>The system provides a menu-driven interface with different options for customers and administrators.</p>
+                
+                <h3>Main Menu Flow</h3>
+                <div class="code-header">
+                    <span>Main Menu Code Snippet</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>void mainMenu() {
+    int choice;
+    
+    do {
+        printf("\n=== MAIN MENU ===\n");
+        printf("1. Register New Account\n");
+        printf("2. Login as Customer\n");
+        printf("3. Login as Administrator\n");
+        printf("0. Exit\n");
+        printf("Enter your choice: ");
+        // ... rest of the function
+    } while(choice != 0);
+}</code></pre>
+                
+                <h3>Sample Customer Login</h3>
+                <div class="code-header">
+                    <span>Login Process</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>case 2: {
+    int accountNumber;
+    char pin[PIN_LENGTH + 1];
+    
+    printf("Enter your account number: ");
+    scanf("%d", &accountNumber);
+    
+    printf("Enter your PIN: ");
+    scanf("%s", pin);
+    
+    if (verifyPIN(accountNumber, pin)) {
+        int index = findAccountIndex(accountNumber);
+        if (index != -1) {
+            currentUser = &accounts[index];
+            customerMenu();
+        }
+    } else {
+        printf("Invalid account number or PIN.\n");
+    }
+    break;
+}</code></pre>
+                
+                <h3>Administrator Access</h3>
+                <p>Default administrator PIN is "admin" (should be changed in production environment).</p>
+            </section>
+
+            <section id="features">
+                <h2><i class="fas fa-star"></i> Features</h2>
+                <p>The Banking System includes a comprehensive set of features for both customers and administrators.</p>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3><i class="fas fa-user-circle"></i> Account Management</h3>
+                        <p>Create, view, and manage customer accounts with different types and statuses.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-money-bill-wave"></i> Transactions</h3>
+                        <p>Deposit, withdraw, and transfer money between accounts with PIN verification.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-hand-holding-usd"></i> Loans</h3>
+                        <p>Apply for loans, view loan status, and make repayments with balance tracking.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-chart-line"></i> Investments</h3>
+                        <p>Invest money, withdraw investments, and track investment portfolio performance.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-history"></i> Transaction History</h3>
+                        <p>View complete transaction history with timestamps and balance updates.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-lock"></i> Security</h3>
+                        <p>4-digit PIN verification for all sensitive operations and account access.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-database"></i> Data Persistence</h3>
+                        <p>Automatic saving and loading of all account and transaction data to file.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3><i class="fas fa-users-cog"></i> Admin Dashboard</h3>
+                        <p>Administrative functions for viewing all accounts, totals, and managing status.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="functions">
+                <h2><i class="fas fa-code"></i> Functions Reference</h2>
+                <p>Complete reference of all functions implemented in the Banking System.</p>
+                
+                <table class="function-table">
+                    <thead>
+                        <tr>
+                            <th>Function Name</th>
+                            <th>Description</th>
+                            <th>Code Snippet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>mainMenu</td>
+                            <td>Displays the main menu and handles user selection</td>
+                            <td><code>void mainMenu() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>adminMenu</td>
+                            <td>Displays administrator menu and functions</td>
+                            <td><code>void adminMenu() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>customerMenu</td>
+                            <td>Displays customer menu and banking operations</td>
+                            <td><code>void customerMenu() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>registerAccount</td>
+                            <td>Handles new account registration process</td>
+                            <td><code>void registerAccount() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>viewAllAccounts</td>
+                            <td>Displays all accounts (admin function)</td>
+                            <td><code>void viewAllAccounts() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>depositMoney</td>
+                            <td>Processes money deposit to an account</td>
+                            <td><code>void depositMoney() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>withdrawMoney</td>
+                            <td>Processes money withdrawal from an account</td>
+                            <td><code>void withdrawMoney() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>transferMoney</td>
+                            <td>Handles money transfer between accounts</td>
+                            <td><code>void transferMoney() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>applyForLoan</td>
+                            <td>Processes loan application and disbursement</td>
+                            <td><code>void applyForLoan() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>repayLoan</td>
+                            <td>Processes loan repayment transactions</td>
+                            <td><code>void repayLoan() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>investMoney</td>
+                            <td>Handles investment transactions</td>
+                            <td><code>void investMoney() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>saveToFile</td>
+                            <td>Saves all data to persistent storage</td>
+                            <td><code>void saveToFile() { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>loadFromFile</td>
+                            <td>Loads data from persistent storage</td>
+                            <td><code>void loadFromFile() { ... }</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="data-structures">
+                <h2><i class="fas fa-sitemap"></i> Data Structures</h2>
+                <p>The system uses several custom data structures to manage banking information.</p>
+                
+                <h3>Account Structure</h3>
+                <div class="code-header">
+                    <span>Account Struct Definition</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>typedef struct {
+    int accountNumber;
+    char holderName[MAX_NAME_LENGTH];
+    int age;
+    char address[MAX_ADDRESS_LENGTH];
+    char phone[15];
+    AccountType accountType;
+    double balance;
+    AccountStatus status;
+    double loanBalance;
+    double investmentBalance;
+    char pin[PIN_LENGTH + 1];
+    UserRole role;
+} Account;</code></pre>
+                
+                <h3>Transaction Structure</h3>
+                <div class="code-header">
+                    <span>Transaction Struct Definition</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>typedef struct {
+    int accountNumber;
+    char date[11];
+    char time[6];
+    char description[50];
+    double amount;
+    double balanceAfter;
+} Transaction;</code></pre>
+                
+                <h3>Enumerations</h3>
+                <div class="code-header">
+                    <span>Enum Definitions</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>typedef enum {
+    ACTIVE,
+    CLOSED,
+    FROZEN
+} AccountStatus;
+
+typedef enum {
+    SAVINGS,
+    CURRENT,
+    INVESTMENT_ACCOUNT
+} AccountType;
+
+typedef enum {
+    ADMIN,
+    CUSTOMER
+} UserRole;</code></pre>
+            </section>
+
+            <section id="persistence">
+                <h2><i class="fas fa-database"></i> Persistence</h2>
+                <p>The system implements file-based persistence to save and load all banking data.</p>
+                
+                <h3>Save to File</h3>
+                <div class="code-header">
+                    <span>saveToFile() Function</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>void saveToFile() {
+    FILE *file = fopen(FILENAME, "w");
+    if (file == NULL) {
+        printf("Error opening file for writing.\n");
+        return;
+    }
+    
+    // Write account count first
+    fprintf(file, "%d\n", accountCount);
+    fprintf(file, "%d\n", transactionCount);
+    
+    // Write each account
+    for (int i = 0; i < accountCount; i++) {
+        fprintf(file, "%d\n", accounts[i].accountNumber);
+        fprintf(file, "%s\n", accounts[i].holderName);
+        // ... more account data
+    }
+    
+    // Write each transaction
+    for (int i = 0; i < transactionCount; i++) {
+        fprintf(file, "%d\n", transactions[i].accountNumber);
+        fprintf(file, "%s\n", transactions[i].date);
+        // ... more transaction data
+    }
+    
+    fclose(file);
+    printf("Data saved to file successfully.\n");
+}</code></pre>
+                
+                <h3>Load from File</h3>
+                <div class="code-header">
+                    <span>loadFromFile() Function</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>void loadFromFile() {
+    FILE *file = fopen(FILENAME, "r");
+    if (file == NULL) {
+        printf("No existing data file found. Starting with empty database.\n");
+        return;
+    }
+    
+    // Read account count and transaction count
+    fscanf(file, "%d", &accountCount);
+    fscanf(file, "%d", &transactionCount);
+    
+    // Read each account
+    for (int i = 0; i < accountCount; i++) {
+        fscanf(file, "%d", &accounts[i].accountNumber);
+        fscanf(file, " %[^\n]", accounts[i].holderName);
+        // ... more account data
+    }
+    
+    // Read each transaction
+    for (int i = 0; i < transactionCount; i++) {
+        fscanf(file, "%d", &transactions[i].accountNumber);
+        fscanf(file, "%s", transactions[i].date);
+        // ... more transaction data
+    }
+    
+    fclose(file);
+    printf("Data loaded from file successfully.\n");
+}</code></pre>
+            </section>
+
+            <section id="security">
+                <h2><i class="fas fa-shield-alt"></i> Security</h2>
+                <p>The system implements a PIN-based security system for customer authentication.</p>
+                
+                <h3>PIN Verification</h3>
+                <div class="code-header">
+                    <span>verifyPIN() Function</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>int verifyPIN(int accountNumber, const char* pin) {
+    int index = findAccountIndex(accountNumber);
+    if (index == -1) return 0;
+    
+    return (strcmp(accounts[index].pin, pin) == 0);
+}</code></pre>
+                
+                <h3>PIN Change Function</h3>
+                <div class="code-header">
+                    <span>changePIN() Function</span>
+                    <button class="copy-btn">Copy</button>
+                </div>
+                <pre><code>void changePIN() {
+    if (currentUser == NULL) {
+        printf("You must be logged in to perform this operation.\n");
+        return;
+    }
+    
+    char oldPin[PIN_LENGTH + 1], newPin[PIN_LENGTH + 1], confirmPin[PIN_LENGTH + 1];
+    
+    printf("Enter your current PIN: ");
+    scanf("%s", oldPin);
+    
+    if (strcmp(currentUser->pin, oldPin) != 0) {
+        printf("Incorrect current PIN.\n");
+        return;
+    }
+    
+    printf("Enter your new 4-digit PIN: ");
+    scanf("%s", newPin);
+    
+    if (strlen(newPin) != PIN_LENGTH) {
+        printf("PIN must be exactly 4 digits.\n");
+        return;
+    }
+    
+    printf("Confirm your new PIN: ");
+    scanf("%s", confirmPin);
+    
+    if (strcmp(newPin, confirmPin) != 0) {
+        printf("PINs do not match.\n");
+        return;
+    }
+    
+    strcpy(currentUser->pin, newPin);
+    printf("PIN changed successfully.\n");
+}</code></pre>
+                
+                <h3>Security Features</h3>
+                <ul>
+                    <li>4-digit PIN authentication for all transactions</li>
+                    <li>PIN confirmation during account creation</li>
+                    <li>Account status checking before transactions</li>
+                    <li>Balance verification before withdrawals and transfers</li>
+                </ul>
+            </section>
+
+            <section id="future">
+                <h2><i class="fas fa-rocket"></i> Future Improvements</h2>
+                <p>Potential enhancements for the Banking System in future versions.</p>
+                
+                <h3>Advanced Features</h3>
+                <ul>
+                    <li>Interest calculation on savings and loans</li>
+                    <li>Multi-currency support</li>
+                    <li>JSON or SQLite-based persistence</li>
+                    <li>Web-based interface</li>
+                    <li>Email notifications for transactions</li>
+                    <li>Enhanced reporting and analytics</li>
+                    <li>Mobile application interface</li>
+                </ul>
+                
+                <h3>Security Enhancements</h3>
+                <ul>
+                    <li>Password hashing instead of plain text storage</li>
+                    <li>Two-factor authentication</li>
+                    <li>Transaction confirmation via email/SMS</li>
+                    <li>Enhanced encryption for data files</li>
+                </ul>
+                
+                <h3>Technical Improvements</h3>
+                <ul>
+                    <li>Dynamic memory allocation for accounts</li>
+                    <li>Database integration (MySQL, PostgreSQL)</li>
+                    <li>REST API for external integration</li>
+                    <li>Graphical user interface</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
