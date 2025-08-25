@@ -44,4 +44,4 @@ This documentation is for the Banking & FinTech Management System C application,
 - Font Awesome icons
 - Responsive design with CSS Grid and Flexbox
 
-## Project Structure
+
